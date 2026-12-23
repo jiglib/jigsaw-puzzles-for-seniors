@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Online Jigsaw Puzzles for Seniors — Large Pieces, Easy to See</title>
+<meta name="description" content="A simple guide to choosing large-piece online jigsaw puzzles for seniors: piece counts that are easy on the eyes, relaxing themes, and how to play free in the browser.">
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;background:#fff8f1;color:#1d2a4a;font-size:19px;line-height:1.65}
+main{max-width:760px;margin:0 auto;padding:32px 20px 56px}
+header{display:flex;align-items:center;gap:16px}
+header img{width:72px;height:72px;object-fit:contain;border-radius:14px;background:#fff}
+h1{font-size:32px;line-height:1.25}
+label{display:block;font-weight:700;margin:22px 0 8px}
+select{width:100%;padding:14px;border:1px solid #d8c9b8;border-radius:10px;font-size:18px;background:#fff;box-sizing:border-box}
+button{margin-top:22px;background:#f5821f;color:#fff;border:0;border-radius:10px;padding:15px 24px;font-size:18px;font-weight:700;cursor:pointer}
+#result{margin-top:24px;background:#fff;border:1px solid #f0dfc9;border-radius:14px;padding:20px;display:none}
+a{color:#e56f00;font-weight:700}
+.small{color:#5a6a8a;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<header><img src="logo.jpg" alt="JigLib logo"><strong>JigLib puzzle guides</strong></header>
+<h1>Free Online Jigsaw Puzzles for Seniors</h1>
+<p>Large pieces, clear pictures, no time pressure. Online puzzles are a gentle way to keep the mind active, and the best part is you can make the pieces as big as you like — no squinting at tiny cardboard pieces on the table.</p>
+
+<h2>Which piece count is easiest on the eyes?</h2>
+<label for="vision">How is your eyesight with small details?</label>
+<select id="vision">
+<option value="35">I prefer very large pieces</option>
+<option value="70" selected>Normal glasses are fine for me</option>
+<option value="120">My eyesight is good, I like a challenge</option>
+</select>
+<label for="time">How long do you like to play?</label>
+<select id="time">
+<option value="0.7">About 10 minutes</option>
+<option value="1" selected>About 20–30 minutes</option>
+<option value="1.8">An hour or more, no rush</option>
+</select>
+<button id="go" type="button">Show my piece count</button>
+<div id="result"></div>
+
+<h2>Tips for a comfortable puzzle session</h2>
+<ul>
+<li><strong>Choose bright, clear pictures</strong> — flowers, gardens, cats and familiar landscapes are easier than dark or busy scenes.</li>
+<li><strong>Zoom in</strong> on the puzzle board whenever pieces feel small; online puzzles let you enlarge the picture.</li>
+<li><strong>Start with the edges</strong>, then sort pieces by colour, just like a table puzzle.</li>
+<li><strong>Take breaks</strong> every 20–30 minutes to rest your eyes and stretch.</li>
+<li><strong>Play with family</strong> — a photo of grandchildren or a family trip can be turned into a puzzle gift.</li>
+</ul>
+
+<p><a href="https://jiglib.com/library/?pieces=under50&utm_source=github_pages&utm_medium=parasite&utm_campaign=seniors_large_pieces" target="_blank" rel="noopener">Play free large-piece jigsaw puzzles online</a> — JigLib has 1,400+ puzzles you can filter by piece count and theme, free in your browser, no download needed.</p>
+<p class="small">Disclosure: I help work on JigLib, the site linked above.</p>
+</main>
+<script>
+document.getElementById('go').addEventListener('click',function(){
+  var base=parseInt(document.getElementById('vision').value,10);
+  var f=parseFloat(document.getElementById('time').value);
+  var n=Math.max(24,Math.round(base*f/5)*5);
+  var r=document.getElementById('result');
+  r.style.display='block';
+  r.innerHTML='<strong>Try about '+n+' pieces.</strong><br>That size keeps pieces large and clear while matching the time you like to play. If it feels too easy, go one step up next time; if your eyes get tired, go one step down.';
+});
+</script>
+</body>
+</html>
